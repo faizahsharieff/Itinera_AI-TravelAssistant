@@ -1,0 +1,391 @@
+:root {
+    --bg-color: #1b6964;
+    --panel-bg: #ffffff;
+    --text-main: #333333;
+    --text-muted: #6b7280;
+    --sage-primary: #43bea6;
+    --sage-hover: #157d50;
+    --sage-light: #e6ebe3;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(circle at top left, rgba(148, 255, 209, 0.9), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(107, 245, 255, 0.75), transparent 34%),
+        linear-gradient(135deg, #0f2f3d 0%, #1b6964 45%, #3b8f97 100%);
+}
+
+.background-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.shader-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(32px);
+    opacity: 0.9;
+    animation: drift 10s ease-in-out infinite alternate;
+}
+
+.orb-a {
+    width: 40vw;
+    height: 40vw;
+    top: -12%;
+    left: -8%;
+    background: radial-gradient(circle, rgba(148, 255, 209, 0.95), rgba(107, 245, 255, 0.2));
+}
+
+.orb-b {
+    width: 34vw;
+    height: 34vw;
+    right: -8%;
+    top: 10%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(107, 245, 255, 0.1));
+    animation-duration: 22s;
+}
+
+.orb-c {
+    width: 24vw;
+    height: 24vw;
+    left: 28%;
+    bottom: -8%;
+    background: radial-gradient(circle, rgba(107, 245, 255, 0.9), rgba(148, 255, 209, 0.12));
+    animation-duration: 20s;
+}
+
+.gradient-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+    mix-blend-mode: screen;
+    opacity: 0.8;
+}
+
+.app-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    height: 85vh;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.22);
+    overflow: hidden;
+}
+
+/* Preferences Panel */
+.preferences-panel {
+    width: 300px;
+    background-color: var(--sage-light);
+    padding: 24px;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.preferences-panel h2 {
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--sage-primary);
+    margin-bottom: 8px;
+}
+
+.pref-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pref-card label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.pref-card input, .pref-card select {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.pref-card input:focus, .pref-card select:focus {
+    outline: none;
+    border-color: var(--sage-primary);
+    box-shadow: 0 0 0 3px rgba(143, 156, 130, 0.2);
+}
+
+.primary-btn {
+    background-color: var(--sage-primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s, box-shadow 0.2s;
+}
+
+.primary-btn:hover {
+    background-color: var(--sage-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(143, 156, 130, 0.3);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.secondary-btn:hover {
+    background-color: #f3f4f6;
+}
+
+/* Chat Panel */
+.chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg);
+}
+
+.chat-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chat-header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.chat-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.chat-history {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+}
+
+.message {
+    max-width: 75%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    line-height: 1.5;
+    animation: fadeIn 0.4s ease-out forwards;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.user-message {
+    align-self: flex-end;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-bottom-right-radius: 2px;
+}
+
+.ai-message {
+    align-self: flex-start;
+    background-color: var(--sage-light);
+    color: var(--text-main);
+    border-bottom-left-radius: 2px;
+}
+
+.itinerary-card {
+    background-color: white;
+    border: 1px solid var(--sage-primary);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+    box-shadow: var(--shadow-sm);
+}
+
+.itinerary-card pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.send-email-btn {
+    margin-top: 16px;
+    width: 100%;
+}
+
+.chat-input-area {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 12px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.chat-input-area input:focus {
+    outline: none;
+    border-color: var(--sage-primary);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal:not(.hidden) .modal-content {
+    transform: scale(1);
+}
+
+.modal-content h2 {
+    margin-bottom: 8px;
+    color: var(--sage-primary);
+}
+
+.itinerary-preview {
+    background: var(--sage-light);
+    padding: 16px;
+    border-radius: 8px;
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-actions input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.success {
+    background-color: var(--sage-primary);
+}
+
+/* Microanimations */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes drift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(8%, 10%, 0) scale(1.08);
+    }
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    background: var(--sage-light);
+    border-radius: 12px;
+    width: fit-content;
+    align-self: flex-start;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background: var(--sage-primary);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}

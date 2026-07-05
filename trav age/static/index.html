@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinera - Virtual Travel Planner AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+    <div class="background-scene" aria-hidden="true">
+        <div class="shader-orb orb-a"></div>
+        <div class="shader-orb orb-b"></div>
+        <div class="shader-orb orb-c"></div>
+        <div class="gradient-sheen"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Preferences Sidebar -->
+        <aside class="preferences-panel">
+            <h2>Travel Preferences</h2>
+            <div class="pref-card">
+                <label for="origin">Origin</label>
+                <input type="text" id="origin" placeholder="Please enter your origin">
+            </div>
+            <div class="pref-card">
+                <label for="destination">Destination</label>
+                <input type="text" id="destination" placeholder="Please enter your destination">
+            </div>
+            <div class="pref-card">
+                <label for="budget">Budget</label>
+                <select id="budget">
+                    <option value="budget">Budget</option>
+                    <option value="moderate" selected>Moderate</option>
+                    <option value="luxury">Luxury</option>
+                </select>
+            </div>
+            <div class="pref-card">
+                <label for="duration">Duration</label>
+                <input type="text" id="duration" placeholder="e.g., 5 days, 1 week" >
+            </div>
+            <div class="pref-card">
+                <label for="interests">Interests</label>
+                <input type="text" id="interests" value="Culture, Food, Nature">
+            </div>
+            <button id="update-prefs" class="primary-btn">Save Preferences</button>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-panel">
+            <div class="chat-header">
+                <h1>Itinera - AI Travel Assistant</h1>
+                <p>Plan your perfect trip.</p>
+            </div>
+
+            <div id="chat-history" class="chat-history">
+                <div class="message ai-message">
+                    Hi! I'm your Virtual Travel Planner. How can I help you
+                    plan? Kindly set your Preferences. (Tip: Try saying "plan my itinerary")
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your message here...">
+                <button id="send-btn" class="primary-btn">Send</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Email Approval Modal -->
+    <div id="email-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Save or Send Itinerary</h2>
+            <p>Please review your itinerary before saving or sending.</p>
+            <div id="modal-itinerary-preview" class="itinerary-preview"></div>
+            
+            <div class="modal-actions" style="margin-bottom: 12px;">
+                <input type="email" id="user-email" placeholder="Enter your email" value="traveler@example.com">
+                <button id="approve-btn" class="primary-btn success">Email Itinerary</button>
+            </div>
+            <div class="modal-actions">
+                <button id="download-pdf-btn" class="secondary-btn">Download PDF</button>
+                <button id="download-doc-btn" class="secondary-btn">Download DOC</button>
+                <button id="cancel-btn" class="secondary-btn" style="margin-left: auto;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
